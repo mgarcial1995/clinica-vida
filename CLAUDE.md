@@ -112,16 +112,34 @@ docs/                   Documentación de calidad (fuente para el informe)
    ESTE sistema con ejemplos concretos del repositorio.
 5. Datos 100 % ficticios. Nada de datos clínicos reales.
 
-## 8. Estado actual
+## 8. Estado actual (al 2026-12-07)
 
-Ver `docs/00-registro-de-cambios.md` (historial) y `docs/06-matriz-trazabilidad.md` (estado por funcionalidad).
+### Hecho
+| Fecha | Qué | Evidencia |
+|-------|-----|-----------|
+| 2026-12-06 | v0.1.0: código, SQL, 63 pruebas SQL, 19 pruebas Selenium y documentación (verificado en entorno simulado). | `docs/00-registro-de-cambios.md` |
+| 2026-12-06 | Proyecto Supabase real creado e `instalar_todo.sql` ejecutado. | Salida de `npm run verificar` |
+| 2026-12-07 | v0.2.0: conexión real por `.env` → `npm run configurar`. `npm run verificar` 100 % OK contra Supabase: clave, 6 tablas protegidas, 4 funciones, Auth, inicio de sesión real, perfil por trigger, parámetros F30, especialidades, RLS y bloqueo de escritura directa. | `docs/evidencias/2026-12-07_verificacion-conexion.txt` |
+| 2026-12-07 | "Confirm email" desactivado (incidente de límite de correos, ver L-05). Cuentas de prueba creadas: paciente1, paciente2, admin, medico.ana. | — |
 
-Pendiente inmediato:
-1. Crear el proyecto en Supabase, ejecutar `supabase/instalar_todo.sql` y `supabase/pruebas/pruebas_reglas.sql`.
-2. Completar `.env`, `npm run configurar`, `npm run verificar`; crear cuentas de prueba y asignar roles (`05_asignar_roles.sql`).
-3. Ejecutar los CP manuales y Selenium contra Supabase; registrar resultados reales y evidencias.
-4. Confirmar en Supabase los defectos del código base (DEF-01 a DEF-04).
-5. Informe (capítulos 1–6) y presentación, usando `docs/` como fuente.
+### Pendiente
+| # | Tarea | Responsable | Cómo / dónde |
+|---|-------|-------------|--------------|
+| 1 | Ejecutar `supabase/pruebas/pruebas_reglas.sql` en Supabase y guardar captura del RESUMEN (63 pruebas). | Martín | README §1, paso 3 |
+| 2 | Confirmar roles: ingresar como admin y como médica y verificar su menú. | Martín | README §4 |
+| 3 | **Ejecutar Selenium contra la app real y entregar reporte + capturas.** | **Compañero de desarrollo (QA)** | README §7 (guía paso a paso) |
+| 4 | Ejecutar los casos manuales (CP-04, 08, 09, 13–15, 21, 25–29, 32, 34, 36) y registrar resultados reales. | Equipo | `docs/04-casos-de-prueba.md` |
+| 5 | Registrar defectos reales que aparezcan (DEF-08 en adelante) y actualizar la matriz. | Quien los encuentre | `docs/05-defectos.md`, `docs/06-matriz-trazabilidad.md` |
+| 6 | Confirmar en Supabase los defectos del código base (DEF-01 a DEF-04) y preguntar a la docente si los acepta. | Martín | `docs/05-defectos.md` |
+| 7 | Subir a GitHub y publicar en Vercel (variables `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). Poner la URL en Site URL de Supabase. | Martín | README §5 |
+| 8 | Medir RNF03 (tiempos de respuesta) y RNF05 (Chrome, Edge, 375 px). | Equipo | `docs/02-requisitos.md` |
+| 9 | Informe (capítulos 1–6) y presentación usando `docs/` como fuente. | Integrantes de apoyo | Lineamientos de la docente |
+
+### Datos de acceso
+- Las credenciales (URL, publishable key y contraseñas de las cuentas de prueba) **no están en el repositorio**.
+  Se comparten entre los integrantes por un canal privado y cada uno las pone en su propio `.env`.
+- Cuentas de prueba: `paciente1.clinicavida@ejemplo.com`, `paciente2.clinicavida@ejemplo.com`,
+  `admin.clinicavida@ejemplo.com` (rol admin), `medico.ana@ejemplo.com` (rol médico, vinculada a la Dra. Ana Pérez Salas).
 
 ## 9. Cómo trabajar con un asistente de IA en este repo
 

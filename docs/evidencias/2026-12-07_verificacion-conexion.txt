@@ -1,0 +1,41 @@
+EVIDENCIA · Verificación de la conexión real con Supabase
+Fecha: 2026-12-07, 00:07 (hora de Lima) · Ejecutor: Martín García · Equipo: Windows (Git Bash / MINGW64)
+Comando: npm run verificar   (scripts/verificar-conexion.mjs, v0.2.0)
+Salida copiada sin modificaciones:
+
+$ npm run verificar
+
+> clinica-vida@0.2.0 verificar
+> node scripts/verificar-conexion.mjs
+
+
+Verificando https://griacqdtavtdsdtljbmw.supabase.co
+
+1. Credenciales
+  ✔ URL y clave válidas (publishable)
+2. Base de datos (instalar_todo.sql)
+  ✔ Tabla "perfiles" existe y está protegida para usuarios sin sesión
+  ✔ Tabla "especialidades" existe y está protegida para usuarios sin sesión
+  ✔ Tabla "medicos" existe y está protegida para usuarios sin sesión
+  ✔ Tabla "disponibilidad" existe y está protegida para usuarios sin sesión
+  ✔ Tabla "citas" existe y está protegida para usuarios sin sesión
+  ✔ Tabla "configuracion" existe y está protegida para usuarios sin sesión
+  ✔ Función "horarios_disponibles" instalada y bloqueada para usuarios sin sesión
+  ✔ Función "reservar_cita" instalada y bloqueada para usuarios sin sesión
+  ✔ Función "reprogramar_cita" instalada y bloqueada para usuarios sin sesión
+  ✔ Función "bloquear_horario" instalada y bloqueada para usuarios sin sesión
+3. Autenticación
+  ✔ Inicio de sesión con correo habilitado
+  ✔ "Confirm email" desactivado: las cuentas ficticias pueden ingresar de inmediato
+4. Sesión real con cuenta de prueba
+  ✔ Inicio de sesión correcto como paciente1.clinicavida@ejemplo.com
+  ✔ Perfil creado por el trigger: Paciente 1 (rol paciente)
+  ✔ Parámetros F30 cargados: anticipacion_min_reserva_min=120, horizonte_max_reserva_dias=30, anticipacion_min_cambio_horas=24, max_reprogramaciones=2
+  ✔ Especialidades activas: Medicina general, Pediatría, Cardiología, Dermatología
+  ✔ RLS: el paciente no ve citas de otros pacientes
+  ✔ Seguridad: no se puede insertar citas directo en la tabla (solo por RPC)
+
+Resultado: conexión real verificada. Puedes abrir la app.
+
+Relación con requisitos: RNF01 (RLS en tablas, sin escritura directa), RF10 (parámetros F30 cargados).
+Nota: una ejecución anterior el mismo día mostró "Confirm email ACTIVADO" (advertencia); se corrigió (L-05).

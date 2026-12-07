@@ -23,9 +23,9 @@ El historial detallado de cada archivo está en los commits de Git.
 | CAM-06 | 2026-12-06 | Diseño | La agenda del médico excluye citas canceladas. | Una cita cancelada ya no ocupa la agenda (DEF-05). | Equipo de desarrollo |
 | CAM-07 | 2026-12-06 | Configuración | Las credenciales salen del código y pasan a `.env` / variables de entorno, con validación que rechaza claves secretas (DEC-09). | Control de configuración y seguridad (RNF01). | Equipo de desarrollo |
 
-## Verificaciones realizadas por el equipo de desarrollo (v0.1.0)
+## Verificaciones realizadas por el equipo de desarrollo
 
-Estas verificaciones se hicieron en un **entorno simulado** (PostgreSQL 16 local con un esquema `auth`
+Las de 2026-12-06 se hicieron en un **entorno simulado** (PostgreSQL 16 local con un esquema `auth`
 que imita a Supabase, y una API simulada para la interfaz). **No reemplazan** la ejecución oficial de los
 casos de prueba en Supabase, que se registrará en `docs/04-casos-de-prueba.md`.
 
@@ -35,6 +35,7 @@ casos de prueba en Supabase, que se registrará en `docs/04-casos-de-prueba.md`.
 | 2026-12-06 | `supabase/pruebas/pruebas_reglas.sql` (63 aserciones) | 63/63 OK, tras corregir DEF-05 |
 | 2026-12-06 | Recorrido de interfaz en navegador (Chrome sin ventana) con los 3 roles | OK, sin errores de consola, tras corregir DEF-06 |
 | 2026-12-06 | Suite Selenium (19 casos) contra la API simulada | 1.ª corrida: 18/19 (falla del script, no de la app: ver lección L-03). 2.ª y 3.ª corrida: 19/19 |
+| 2026-12-07 | **Entorno real.** `npm run verificar` contra el proyecto Supabase (griacqdtavtdsdtljbmw) con la clave publishable y la cuenta paciente1 | 20/20 comprobaciones OK (ver `docs/evidencias/2026-12-07_verificacion-conexion.txt`) |
 
 ## Lecciones registradas durante el desarrollo (insumo para 5.4)
 
@@ -43,4 +44,5 @@ casos de prueba en Supabase, que se registrará en `docs/04-casos-de-prueba.md`.
 | L-01 | El script SQL base tenía `\n` literales que impiden crear el índice único de doble reserva. | Un control crítico (índice único) debe tener una prueba que verifique que existe y funciona; no basta con leer el script. |
 | L-02 | Una función con una sola columna de salida se serializaba distinto de lo esperado. | Las pruebas de extremo a extremo detectan problemas de integración que las pruebas de la base de datos no ven. |
 | L-03 | La prueba CP-06 falló porque `driver.get()` a la misma URL no recarga la página. | Las pruebas automatizadas también tienen defectos; cada prueba debe partir de un estado limpio e independiente. |
+| L-05 | Al crear las cuentas de prueba, Supabase respondió "email rate limit exceeded": con "Confirm email" activo, el correo integrado solo envía 2 correos por hora y las cuentas `@ejemplo.com` quedaron sin confirmar. Se desactivó la confirmación en el proyecto de pruebas y se confirmaron por SQL las cuentas ya creadas. | La configuración del entorno de pruebas también se planifica y documenta; las restricciones del proveedor son un riesgo del plan de pruebas, no un defecto del sistema. |
 | L-04 | Los campos `<input type="date">` se comportan según el idioma del navegador al escribir con Selenium. | Para pruebas estables se fija el valor ISO por JavaScript y se documenta como limitación. |
