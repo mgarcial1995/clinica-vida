@@ -1,0 +1,16 @@
+{
+  "name": "clinica-vida",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Sistema web de gestión de citas médicas - Producto Acreditable, Calidad de Software (USIL)",
+  "type": "module",
+  "scripts": {
+    "configurar": "node scripts/configurar-supabase.mjs",
+    "verificar": "node scripts/verificar-conexion.mjs",
+    "dev": "node scripts/configurar-supabase.mjs && npx --yes serve@14 app -l 5500",
+    "test:selenium": "npm --prefix tests/selenium run test:reporte"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

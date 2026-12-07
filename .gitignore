@@ -1,0 +1,11 @@
+# Credenciales (nunca subir)
+.env
+app/js/supabase/credenciales.js
+
+# Dependencias y salidas locales
+node_modules/
+tests/selenium/.env
+tests/selenium/reportes/
+.DS_Store
+Thumbs.db
+.vscode/

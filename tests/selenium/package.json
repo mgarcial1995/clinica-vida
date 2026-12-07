@@ -1,0 +1,16 @@
+{
+  "name": "clinica-vida-selenium",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pruebas automatizadas con Selenium WebDriver para Clínica Vida",
+  "scripts": {
+    "test": "mocha",
+    "test:reporte": "mocha --reporter mochawesome --reporter-options reportDir=reportes,reportFilename=reporte-selenium,charts=true,inline=true,timestamp=yyyy-mm-dd_HH-MM"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mocha": "^10.7.3",
+    "mochawesome": "^7.1.3",
+    "selenium-webdriver": "^4.25.0"
+  }
+}

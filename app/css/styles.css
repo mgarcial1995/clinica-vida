@@ -1,0 +1,116 @@
+:root {
+  --primario: #0f766e;
+  --primario-oscuro: #115e59;
+  --peligro: #b91c1c;
+  --aviso: #92400e;
+  --texto: #1f2937;
+  --suave: #6b7280;
+  --borde: #e5e7eb;
+  --fondo: #f5f7f8;
+  --tarjeta: #ffffff;
+  --radio: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+h3 { margin: 1.25rem 0 .5rem; font-size: 1.05rem; }
+a { color: var(--primario); }
+code { background: #eef2f2; padding: 0 .3rem; border-radius: 4px; }
+
+/* Cabecera */
+.cabecera {
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  padding: .75rem 1.5rem; background: var(--tarjeta); border-bottom: 1px solid var(--borde);
+}
+.marca { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--primario-oscuro); }
+.logo { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+        background: var(--primario); color: #fff; margin-right: .3rem; }
+.menu { display: flex; gap: .25rem; flex-wrap: wrap; flex: 1; }
+.menu a { padding: .45rem .8rem; border-radius: 8px; text-decoration: none; color: var(--texto); }
+.menu a:hover { background: #eef7f6; }
+.menu a.activo { background: var(--primario); color: #fff; }
+.usuario-info { display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+.rol { background: #eef7f6; color: var(--primario-oscuro); padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; text-transform: uppercase; }
+
+/* Contenido */
+.contenido { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.tarjeta-angosta { max-width: 440px; margin: 2rem auto; }
+.rejilla-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+.pie { text-align: center; padding: 1rem; color: var(--suave); font-size: .8rem; }
+
+/* Formularios */
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 500; margin-bottom: .75rem; }
+input, select, textarea {
+  font: inherit; padding: .55rem .65rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; min-width: 0;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primario); outline-offset: 1px; border-color: transparent; }
+.fila { display: flex; gap: .75rem; flex-wrap: wrap; align-items: flex-end; }
+.fila > label { flex: 1 1 160px; }
+.filtros .acciones-filtro { display: flex; gap: .5rem; margin-bottom: .75rem; }
+.campo-corto { max-width: 220px; }
+.campo-numero { width: 110px; }
+
+/* Botones */
+.btn { font: inherit; border: 0; border-radius: 8px; padding: .55rem 1rem; cursor: pointer; font-weight: 600; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-primario { background: var(--primario); color: #fff; }
+.btn-primario:hover:not(:disabled) { background: var(--primario-oscuro); }
+.btn-secundario { background: #e5e7eb; color: var(--texto); }
+.btn-peligro { background: var(--peligro); color: #fff; }
+.btn-enlace { background: none; color: var(--primario); padding: .2rem .4rem; text-decoration: underline; font-weight: 500; }
+.acciones { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+
+/* Turnos */
+.turnos { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.turno { font: inherit; padding: .5rem; border: 1px solid var(--primario); background: #fff; color: var(--primario-oscuro); border-radius: 8px; cursor: pointer; }
+.turno:hover { background: #eef7f6; }
+.turno.seleccionado { background: var(--primario); color: #fff; }
+
+/* Mensajes */
+.mensaje { padding: .6rem .8rem; border-radius: 8px; font-size: .9rem; }
+.mensaje-error { background: #fef2f2; color: var(--peligro); border: 1px solid #fecaca; }
+.mensaje-exito { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.mensaje-aviso { background: #fffbeb; color: var(--aviso); border: 1px solid #fde68a; }
+.resumen { background: #eef7f6; padding: .6rem .8rem; border-radius: 8px; font-weight: 600; }
+.nota { color: var(--suave); font-size: .85rem; }
+.vacio { color: var(--suave); font-style: italic; }
+.cargando { color: var(--suave); }
+
+/* Tablas */
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: .75rem; }
+th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+th { background: #f9fafb; font-weight: 600; }
+
+/* Estados de cita */
+.estado { padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.estado-confirmada { background: #dcfce7; color: #166534; }
+.estado-cancelada  { background: #fee2e2; color: #991b1b; }
+.estado-atendida   { background: #e0e7ff; color: #3730a3; }
+
+/* Detalle */
+.detalle { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; margin: 0; }
+.detalle dt { font-weight: 600; color: var(--suave); }
+.detalle dd { margin: 0; }
+.codigo { font-family: ui-monospace, monospace; font-size: .8rem; color: var(--suave); }
+.historial, .lista { padding-left: 1.2rem; }
+.historial li, .lista li { margin-bottom: .35rem; }
+
+/* Notificaciones y modal */
+.notificaciones { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; z-index: 50; }
+.toast { padding: .75rem 1rem; border-radius: 8px; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.15); max-width: 360px; }
+.toast-exito { background: #166534; }
+.toast-error { background: var(--peligro); }
+.modal-fondo { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: grid; place-items: center; z-index: 60; }
+.modal { background: #fff; border-radius: var(--radio); padding: 1.5rem; max-width: 420px; width: calc(100% - 2rem); }
+
+@media (max-width: 640px) {
+  .cabecera { padding: .75rem 1rem; gap: .75rem; }
+  .contenido { padding: 1rem; }
+  .rejilla-2 { grid-template-columns: 1fr; }
+}
