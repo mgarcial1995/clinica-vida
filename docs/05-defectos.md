@@ -12,7 +12,7 @@ Hay dos grupos de defectos, y **no deben mezclarse en el informe**:
 - **B. Defectos del sistema propio**, encontrados por las pruebas del equipo durante el desarrollo
   (verificación en entorno simulado) y corregidos en la v0.1.0.
 
-Los defectos que aparezcan al ejecutar oficialmente los casos de prueba en Supabase se agregan como DEF-08 en adelante.
+Los defectos que aparezcan al ejecutar oficialmente los casos de prueba en Supabase se agregan como DEF-09 en adelante.
 **Si no aparecen defectos reales, no se inventan:** se documenta la limitación (instrucción de la docente, sección 4.4).
 
 ---
@@ -120,6 +120,23 @@ Los defectos que aparezcan al ejecutar oficialmente los casos de prueba en Supab
 | Severidad / Prioridad | Alta / Urgente (bloqueaba la reserva) |
 | Estado / responsable | **Corregido** (pendiente cerrar tras la ejecución oficial de CP-01) · desarrollo |
 
+### DEF-08 — En "Mis citas", pulsar Buscar antes de que termine la carga inicial recarga la página y se pierde la validación
+
+| Campo | Contenido |
+|-------|-----------|
+| Funcionalidad / RF | F13 · RF06 (también afecta la vista de citas del administrador) |
+| Entorno | **Entorno oficial**: app v0.2.0 conectada al proyecto Supabase real · Chrome controlado por Selenium WebDriver [PENDIENTE: versión de Chrome y URL probada] · 2026-12-08 20:17 (Lima) · usuario paciente1.clinicavida@ejemplo.com |
+| Detectado por | Prueba automatizada CP-20 (primera corrida Selenium del compañero de QA) |
+| Pasos para reproducir | 1) Iniciar sesión como paciente. 2) Abrir "Mis citas". 3) **Sin esperar a que cargue la tabla**, ingresar Desde = una fecha posterior a Hasta. 4) Pulsar Buscar. |
+| Resultado esperado | Mensaje "La fecha desde no puede ser posterior a la fecha hasta", sin salir de la pantalla. |
+| Resultado obtenido | La página se recarga (la URL pasa a `/?#/mis-citas`), los filtros se borran y el mensaje no aparece. Selenium: `TimeoutError: [buscar-mensaje] no se hizo visible` tras 15 s. Reproducido de nuevo en entorno local con 1,5 s de latencia: misma recarga. |
+| Causa | La vista dibujaba el formulario, **esperaba** la carga inicial de citas y recién después conectaba el evento `submit`. Durante esa espera el botón ya era visible; un clic disparaba el envío nativo del formulario HTML (recarga). Además, la carga inicial podía llegar después de una búsqueda filtrada y sobrescribirla. |
+| Evidencia | `docs/evidencias/selenium/2026-12-08/reporte-selenium_2026-12-08_20-17.html` (caso CP-20) [PENDIENTE: agregar la captura FALLO_… de `reportes/capturas`]. |
+| Severidad / Prioridad | Media / Alta (el usuario pierde lo que escribió; el filtro no se aplica) |
+| Corrección (v0.2.1) | `vistaMisCitas` y `vistaAdminCitas` conectan los eventos **antes** de la carga inicial; `tablaCitas` descarta respuestas de búsquedas anteriores. |
+| Verificación | Reproducción local antes/después: antes recarga y sin mensaje; después sin recarga y mensaje visible. Prueba de extremo a extremo completa sin regresiones. **Pendiente:** re-ejecutar CP-18, CP-19 y CP-20 con Selenium en el entorno oficial para cerrar el defecto. |
+| Estado / responsable | **Corregido** (pendiente cerrar tras re-ejecución) · desarrollo: Martín · verificación: compañero QA |
+
 ---
 
 ## Recomendaciones de mejora (sección 4.5)
@@ -133,3 +150,4 @@ Los defectos que aparezcan al ejecutar oficialmente los casos de prueba en Supab
 | DEF-05 | Falta de filtro por estado | Filtro en la consulta y prueba de regresión. | SQL-41 / CP-27. |
 | DEF-06 | Contrato de datos ambiguo entre la API y la interfaz | Salida con al menos dos columnas y prueba de extremo a extremo. | CP-01 automatizado. |
 | DEF-07 | Validación solo por fecha | Comparar fecha + hora contra la hora actual de Lima. | SQL-18 / reserva de hoy a una hora pasada. |
+| DEF-08 | Eventos conectados después de una carga asíncrona | Conectar los eventos antes de cargar datos; descartar respuestas viejas. Preventivo: revisar el mismo patrón en todas las vistas (hecho: solo estaban afectadas las 2 vistas de búsqueda). | Re-ejecutar CP-20 con Selenium; probar con la red limitada (DevTools → Slow 3G). |

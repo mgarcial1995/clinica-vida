@@ -33,7 +33,8 @@ export async function vistaAdminCitas(cont) {
     <p id="buscar-mensaje" class="mensaje" hidden data-testid="buscar-mensaje"></p>
     <div id="resultado"></div>
   </section>`;
-  await tablaCitas($('#resultado'), {}, true);
+  // DEF-08: los eventos se conectan ANTES de la carga inicial; si no, un clic temprano
+  // en "Buscar" hacía el envío nativo del formulario y recargaba la página.
   $('#form-buscar').addEventListener('submit', async ev => {
     ev.preventDefault();
     const filtros = { desde: $('#f-desde').value, hasta: $('#f-hasta').value, estado: $('#f-estado').value };
@@ -47,6 +48,7 @@ export async function vistaAdminCitas(cont) {
     mostrarMensaje($('#buscar-mensaje'), '');
     await tablaCitas($('#resultado'), {}, true);
   });
+  await tablaCitas($('#resultado'), {}, true);
 }
 
 export async function vistaAdminAgenda(cont) {

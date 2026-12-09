@@ -147,8 +147,8 @@ export async function vistaMisCitas(cont) {
     <p id="buscar-mensaje" class="mensaje" hidden data-testid="buscar-mensaje"></p>
     <div id="resultado"></div>
   </section>`;
-  await tablaCitas($('#resultado'), {}, false);
-
+  // DEF-08: los eventos se conectan ANTES de la carga inicial; si no, un clic temprano
+  // en "Buscar" hacía el envío nativo del formulario y recargaba la página.
   $('#form-buscar').addEventListener('submit', async ev => {
     ev.preventDefault();
     const filtros = { desde: $('#f-desde').value, hasta: $('#f-hasta').value, estado: $('#f-estado').value };
@@ -162,15 +162,19 @@ export async function vistaMisCitas(cont) {
     mostrarMensaje($('#buscar-mensaje'), '');
     await tablaCitas($('#resultado'), {}, false);
   });
+  await tablaCitas($('#resultado'), {}, false);
 }
 
 // Tabla de citas compartida con el panel de administración
+let ultimaBusqueda = 0;
 export async function tablaCitas(contenedor, { desde, hasta, estado } = {}, mostrarPaciente = false) {
+  const turno = ++ultimaBusqueda;   // DEF-08: descartar respuestas de búsquedas anteriores
   cargando(contenedor);
   try {
     const citas = await rpc('buscar_citas', {
       p_desde: desde || null, p_hasta: hasta || null, p_estado: estado || null,
     });
+    if (turno !== ultimaBusqueda) return;
     if (!citas.length) {
       contenedor.innerHTML = `<p class="vacio" data-testid="sin-citas">No se encontraron citas con esos criterios.</p>`;
       return;
@@ -188,6 +192,7 @@ export async function tablaCitas(contenedor, { desde, hasta, estado } = {}, most
         </tr>`).join('')}</tbody>
     </table></div>`;
   } catch (e) {
+    if (turno !== ultimaBusqueda) return;
     contenedor.innerHTML = `<p class="mensaje mensaje-error" data-testid="error-busqueda">${esc(e.message)}</p>`;
   }
 }

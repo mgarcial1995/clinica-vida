@@ -1,6 +1,6 @@
 {
   "name": "clinica-vida",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Sistema web de gestión de citas médicas - Producto Acreditable, Calidad de Software (USIL)",
   "type": "module",

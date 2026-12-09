@@ -112,7 +112,7 @@ docs/                   Documentación de calidad (fuente para el informe)
    ESTE sistema con ejemplos concretos del repositorio.
 5. Datos 100 % ficticios. Nada de datos clínicos reales.
 
-## 8. Estado actual (al 2026-12-07)
+## 8. Estado actual (al 2026-12-08)
 
 ### Hecho
 | Fecha | Qué | Evidencia |
@@ -121,13 +121,15 @@ docs/                   Documentación de calidad (fuente para el informe)
 | 2026-12-06 | Proyecto Supabase real creado e `instalar_todo.sql` ejecutado. | Salida de `npm run verificar` |
 | 2026-12-07 | v0.2.0: conexión real por `.env` → `npm run configurar`. `npm run verificar` 100 % OK contra Supabase: clave, 6 tablas protegidas, 4 funciones, Auth, inicio de sesión real, perfil por trigger, parámetros F30, especialidades, RLS y bloqueo de escritura directa. | `docs/evidencias/2026-12-07_verificacion-conexion.txt` |
 | 2026-12-07 | "Confirm email" desactivado (incidente de límite de correos, ver L-05). Cuentas de prueba creadas: paciente1, paciente2, admin, medico.ana. | — |
+| 2026-12-08 | Primera corrida Selenium en el entorno real (compañero QA): 12 aprobadas, 1 fallida (CP-20 → **DEF-08**, defecto real), 6 no ejecutadas (falló la preparación de la suite admin). | `docs/evidencias/selenium/2026-12-08/` |
+| 2026-12-08 | v0.2.1: DEF-08 corregido y verificado en local; cuenta admin reparada (contraseña, confirmación y rol). | `docs/05-defectos.md` |
 
 ### Pendiente
 | # | Tarea | Responsable | Cómo / dónde |
 |---|-------|-------------|--------------|
 | 1 | Ejecutar `supabase/pruebas/pruebas_reglas.sql` en Supabase y guardar captura del RESUMEN (63 pruebas). | Martín | README §1, paso 3 |
 | 2 | Confirmar roles: ingresar como admin y como médica y verificar su menú. | Martín | README §4 |
-| 3 | **Ejecutar Selenium contra la app real y entregar reporte + capturas.** | **Compañero de desarrollo (QA)** | README §7 (guía paso a paso) |
+| 3 | **Re-ejecutar Selenium completo** con la v0.2.1 y la cuenta admin ya reparada (objetivo: 19/19, incluidas las 6 de administración y CP-20 para cerrar DEF-08). Entregar reporte + carpeta `capturas/` y la versión de Chrome. Conservar también la corrida del 2026-12-08: el fallo es evidencia. | **Compañero de desarrollo (QA)** | README §7 (guía paso a paso) |
 | 4 | Ejecutar los casos manuales (CP-04, 08, 09, 13–15, 21, 25–29, 32, 34, 36) y registrar resultados reales. | Equipo | `docs/04-casos-de-prueba.md` |
 | 5 | Registrar defectos reales que aparezcan (DEF-08 en adelante) y actualizar la matriz. | Quien los encuentre | `docs/05-defectos.md`, `docs/06-matriz-trazabilidad.md` |
 | 6 | Confirmar en Supabase los defectos del código base (DEF-01 a DEF-04) y preguntar a la docente si los acepta. | Martín | `docs/05-defectos.md` |
